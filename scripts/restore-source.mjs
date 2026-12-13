@@ -41,6 +41,8 @@
 // article text from the print clipping, applied after j-*).
 // l-*.txt slices (optional): a twentieth override archive (members and
 // donations migration, join form without LGA and ward, applied after k-*).
+// m-*.txt slices (optional): a twenty first override archive (recent UK
+// events with video articles, new EKO Diaspora UK logo, applied after l-*).
 // Each prefix is ONE gzipped tar split into slices.
 // scripts/lock-patch.json (optional): extra package-lock entries merged into
 // the restored lockfile (used to add nodemailer without re-slicing lg-*).
@@ -109,8 +111,9 @@ if (existsSync(lockPatchPath)) {
 // page update; h-* is the compact team strip wall update; j-* is the
 // London Dialogue event and The Nation article update; k-* is the full
 // Nation article text update; l-* is the members and donations migration
-// and join form update. Each prefix is ONE gzipped tar split into slices.
-for (const [prefix, label] of [["q-", "email"], ["r-", "hero"], ["s-", "layout"], ["t-", "brand"], ["u-", "hero fill"], ["v-", "health"], ["w-", "news"], ["x-", "hero imagery"], ["y-", "home hero"], ["z-", "news images"], ["a-", "rebrand"], ["b-", "header fix"], ["d-", "manifesto and KOH News"], ["e-", "team and running mate"], ["f-", "running mate media"], ["g-", "compact team page"], ["h-", "compact team strip wall"], ["j-", "london event and nation article"], ["k-", "nation article full text"], ["l-", "members donations migration and join form"]]) {
+// and join form update; m-* is the recent UK events and new logo update.
+// Each prefix is ONE gzipped tar split into slices.
+for (const [prefix, label] of [["q-", "email"], ["r-", "hero"], ["s-", "layout"], ["t-", "brand"], ["u-", "hero fill"], ["v-", "health"], ["w-", "news"], ["x-", "hero imagery"], ["y-", "home hero"], ["z-", "news images"], ["a-", "rebrand"], ["b-", "header fix"], ["d-", "manifesto and KOH News"], ["e-", "team and running mate"], ["f-", "running mate media"], ["g-", "compact team page"], ["h-", "compact team strip wall"], ["j-", "london event and nation article"], ["k-", "nation article full text"], ["l-", "members donations migration and join form"], ["m-", "recent uk events and new logo"]]) {
   const b64 = joinSlices(prefix);
   if (!b64) continue;
   writeFileSync(join(root, `patch-${prefix}tar.gz`), Buffer.from(b64, "base64"));
