@@ -47,6 +47,8 @@
 // contact text trimmed, applied after m-*).
 // o-*.txt slices (optional): a twenty third override archive (heading line
 // height fixes on team and home, applied after n-*).
+// p-*.txt slices (optional): a twenty fourth override archive (home hero
+// image lowered from header, applied after o-*).
 // Each prefix is ONE gzipped tar split into slices.
 // scripts/lock-patch.json (optional): extra package-lock entries merged into
 // the restored lockfile (used to add nodemailer without re-slicing lg-*).
@@ -117,9 +119,9 @@ if (existsSync(lockPatchPath)) {
 // Nation article text update; l-* is the members and donations migration
 // and join form update; m-* is the recent UK events and new logo update;
 // n-* is the footer contact text update; o-* is the heading line height
-// fix on team and home.
+// fix on team and home; p-* is the home hero image spacing update.
 // Each prefix is ONE gzipped tar split into slices.
-for (const [prefix, label] of [["q-", "email"], ["r-", "hero"], ["s-", "layout"], ["t-", "brand"], ["u-", "hero fill"], ["v-", "health"], ["w-", "news"], ["x-", "hero imagery"], ["y-", "home hero"], ["z-", "news images"], ["a-", "rebrand"], ["b-", "header fix"], ["d-", "manifesto and KOH News"], ["e-", "team and running mate"], ["f-", "running mate media"], ["g-", "compact team page"], ["h-", "compact team strip wall"], ["j-", "london event and nation article"], ["k-", "nation article full text"], ["l-", "members donations migration and join form"], ["m-", "recent uk events and new logo"], ["n-", "footer contact text"], ["o-", "heading line height fix"]]) {
+for (const [prefix, label] of [["q-", "email"], ["r-", "hero"], ["s-", "layout"], ["t-", "brand"], ["u-", "hero fill"], ["v-", "health"], ["w-", "news"], ["x-", "hero imagery"], ["y-", "home hero"], ["z-", "news images"], ["a-", "rebrand"], ["b-", "header fix"], ["d-", "manifesto and KOH News"], ["e-", "team and running mate"], ["f-", "running mate media"], ["g-", "compact team page"], ["h-", "compact team strip wall"], ["j-", "london event and nation article"], ["k-", "nation article full text"], ["l-", "members donations migration and join form"], ["m-", "recent uk events and new logo"], ["n-", "footer contact text"], ["o-", "heading line height fix"], ["p-", "home hero image spacing"]]) {
   const b64 = joinSlices(prefix);
   if (!b64) continue;
   writeFileSync(join(root, `patch-${prefix}tar.gz`), Buffer.from(b64, "base64"));
